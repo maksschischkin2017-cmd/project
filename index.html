@@ -581,6 +581,7 @@ function openQuiz(quiz){
   quiz.questions.forEach((question,index)=>{
     const label=document.createElement("label");
     label.className="field-label";
+    label.dataset.questionIndex=String(index);
     const number=document.createElement("span");
     number.className="question-number";number.textContent=String(index+1);
     label.append(number);
@@ -654,7 +655,10 @@ form.addEventListener("submit",async event=>{
     const wrongTopics=[];
     activeQuiz.questions.forEach((question,index)=>{
       const answer=String(data["q"+(index+1)]||"").replace(/\s/g,"").replace(",",".").replace("−","-");
-      const ok=answer!==""&&Number(answer)===Number(String(question.answer).replace(",","."));
+      const normalizedAnswer=answer.trim();
+      const normalizedRight=String(question.answer).replace(/\s/g,"").replace(",",".").replace("−","-");
+      const rightIsNumber=/^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(normalizedRight);
+      const ok=normalizedAnswer!==""&&(rightIsNumber?Number(normalizedAnswer)===Number(normalizedRight):normalizedAnswer.toUpperCase()===normalizedRight.toUpperCase());
       if(ok)score++;else wrongTopics.push(question.topic);
       if(!topicResults[question.topic])topicResults[question.topic]={correct:0,total:0};
       topicResults[question.topic].total++;
@@ -689,9 +693,11 @@ form.addEventListener("submit",async event=>{
     }
     activeQuiz.questions.forEach((question,index)=>{
       const answer=String(data["q"+(index+1)]||"").replace(/\s/g,"").replace(",",".").replace("−","-");
-      const correct=String(question.answer).replace(",",".");
-      const ok=answer!==""&&Number(answer)===Number(correct);
-      const label=form.querySelectorAll(".field-label")[index+1];
+      const normalizedAnswer=answer.trim();
+      const normalizedRight=String(question.answer).replace(/\s/g,"").replace(",",".").replace("−","-");
+      const rightIsNumber=/^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(normalizedRight);
+      const ok=normalizedAnswer!==""&&(rightIsNumber?Number(normalizedAnswer)===Number(normalizedRight):normalizedAnswer.toUpperCase()===normalizedRight.toUpperCase());
+      const label=form.querySelector('.field-label[data-question-index="'+index+'"]');
       if(!label)return;
       label.classList.toggle("answer-correct",ok);
       label.classList.toggle("answer-wrong",!ok);
@@ -817,6 +823,13 @@ async function loadPublishedLessons(){
       let date=rawDate;
       if(/^\d{4}-\d{2}-\d{2}$/.test(rawDate)){date=rawDate.split("-").reverse().join(".");}
       else if(/^\d{2}\.\d{2}\.\d{4}$/.test(rawDate)){date=rawDate;}
+      else {
+        const monthMatch=rawDate.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s+(\d{4})\b/i);
+        if(monthMatch){
+          const months={jan:"01",feb:"02",mar:"03",apr:"04",may:"05",jun:"06",jul:"07",aug:"08",sep:"09",oct:"10",nov:"11",dec:"12"};
+          date=monthMatch[2].padStart(2,"0")+"."+months[monthMatch[1].toLowerCase()]+"."+monthMatch[3];
+        }
+      }
       return {id:lesson.id,date:date,title:lesson.title,material:lesson.material,questions:(lesson.questions||[]).map(question=>({text:question.text||"",answer:question.answer||"",topic:question.topic||"Без темы",explanation:question.explanation||""}))};
     });
     const builtInIds=new Set(quizzes.map(quiz=>quiz.id));
