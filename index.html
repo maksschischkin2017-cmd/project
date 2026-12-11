@@ -578,12 +578,6 @@ function openQuiz(quiz){
   document.getElementById("quiz-progress-bar").style.width="100%";
   const questionList=document.getElementById("questions");
   questionList.replaceChildren();
-  const nameLabel=document.createElement("label");
-  nameLabel.className="field-label";
-  nameLabel.textContent="Имя и фамилия";
-  const nameInput=document.createElement("input");
-  nameInput.name="name";nameInput.required=true;nameInput.maxLength=60;nameInput.autocomplete="name";nameInput.placeholder="Например, Анна Иванова";
-  nameLabel.append(nameInput);questionList.append(nameLabel);
   quiz.questions.forEach((question,index)=>{
     const label=document.createElement("label");
     label.className="field-label";
@@ -612,7 +606,7 @@ function openQuiz(quiz){
   }
   const startRow=document.createElement("div");startRow.className="start-row";
   const startButton=document.createElement("button");startButton.type="button";startButton.className="primary-button";startButton.textContent="Начать тест";
-  startButton.addEventListener("click",()=>{material.hidden=true;form.hidden=false;form.querySelector("input[name=name]")?.focus();});
+  startButton.addEventListener("click",()=>{material.hidden=true;form.hidden=false;form.querySelector("input:not([type=hidden])")?.focus();});
   startRow.append(startButton);material.append(materialTitle,materialIntro,materialList,startRow);
   form.hidden=true;
   form.reset();
@@ -818,7 +812,11 @@ async function loadPublishedLessons(){
     const response=await fetch(URL_SCRIPT+"?action=lessons");
     const data=await response.json();
     if(!data.ok||!Array.isArray(data.lessons))return;
-    const custom=data.lessons.map(lesson=>({id:lesson.id,date:lesson.date,title:lesson.title,material:lesson.material,questions:(lesson.questions||[]).map(question=>({text:question.text||"",answer:question.answer||"",topic:question.topic||"Без темы",explanation:question.explanation||""}))}));
+    const custom=data.lessons.map(lesson=>{
+      const rawDate=String(lesson.date||"");
+      const date=/^\d{4}-\d{2}-\d{2}$/.test(rawDate)?rawDate.split("-").reverse().join("."):rawDate;
+      return {id:lesson.id,date:date,title:lesson.title,material:lesson.material,questions:(lesson.questions||[]).map(question=>({text:question.text||"",answer:question.answer||"",topic:question.topic||"Без темы",explanation:question.explanation||""}))};
+    });
     const builtInIds=new Set(quizzes.map(quiz=>quiz.id));
     quizzes=[...quizzes,...custom.filter(lesson=>!builtInIds.has(lesson.id))];
     refreshDashboard();
@@ -853,7 +851,8 @@ document.getElementById("add-question").addEventListener("click",()=>addQuestion
 document.getElementById("save-lesson").addEventListener("click",async()=>{
   if(!teacherPin){openTeacherMode();return;}
   const questions=collectQuestionRows();
-  const lesson={id:"",date:document.getElementById("lesson-date").value,title:document.getElementById("lesson-title").value.trim(),material:document.getElementById("lesson-material-editor").innerHTML,questions,published:document.getElementById("lesson-published").checked};
+  const lessonDate=document.getElementById("lesson-date").value;
+  const lesson={id:"",date:lessonDate,title:document.getElementById("lesson-title").value.trim(),material:document.getElementById("lesson-material-editor").innerHTML,questions,published:document.getElementById("lesson-published").checked};
   if(!lesson.title||!lesson.date||!questions.length){document.getElementById("teacher-save-message").textContent="Заполните дату, название и хотя бы один вопрос.";return;}
   const button=document.getElementById("save-lesson");button.disabled=true;
   try{
