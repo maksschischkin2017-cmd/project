@@ -160,6 +160,21 @@ h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
 .message{min-height:24px;margin:15px 0 0;color:var(--text-secondary);font-size:14px;font-weight:700}
 .message.success{color:var(--mint-ink)}
 .message.error{color:#b24f5f}
+.lesson-material{margin-bottom:18px;padding:22px 28px}
+.lesson-material h2{margin:0 0 8px;font-size:19px}
+.lesson-material p{margin:7px 0;color:var(--text-secondary)}
+.lesson-material ul{margin:8px 0 16px;padding-left:21px;color:var(--text)}
+.start-row{display:flex;justify-content:flex-end;margin-top:16px}
+.answer-wrong input{border:2px solid #d85a68!important;background:color-mix(in srgb,#d85a68 7%,var(--surface-soft))!important}
+.answer-correct input{border:2px solid var(--mint-ink)!important;background:color-mix(in srgb,var(--mint-ink) 7%,var(--surface-soft))!important}
+.answer-result{display:block;margin-top:7px;font-size:12px;font-weight:800}
+.answer-result.wrong{color:#b24f5f}
+.answer-result.correct{color:var(--mint-ink)}
+.explanation{margin-top:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-soft)}
+.explanation summary{padding:10px 12px;color:var(--primary);font-size:13px;font-weight:800;cursor:pointer}
+.explanation p{margin:0;padding:0 12px 12px;color:var(--text-secondary);font-size:13px}
+.result-actions{display:flex;gap:10px;margin-top:18px}
+.result-actions button{min-height:44px}
 .helper-note{margin:22px 0 0;color:var(--text-secondary);font-size:12px}
 .mobile-brand{display:none}
 @media(max-width:900px){
@@ -282,16 +297,47 @@ h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
     <section class="page quiz-wrap" id="page-quiz" hidden>
       <button class="back-button" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>К заданиям</button>
       <header class="quiz-heading"><p class="eyebrow">Тренировочный вариант</p><h1 id="quiz-title"></h1><p class="quiz-meta" id="quiz-meta"></p><div class="quiz-progress"><span id="quiz-progress-label"></span><div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div></div></header>
-      <form class="surface quiz-card" id="quiz-form"><div id="questions"></div><div class="submit-row"><button class="primary-button" type="submit"><span>Отправить преподавателю</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div><p class="message" id="message" role="status" aria-live="polite"></p></form>
+      <section class="surface lesson-material" id="lesson-material"></section>
+      <form class="surface quiz-card" id="quiz-form" hidden><div id="questions"></div><div class="submit-row"><button class="primary-button" type="submit"><span>Отправить преподавателю</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div><p class="message" id="message" role="status" aria-live="polite"></p></form>
     </section>
   </div></main>
 </div>
 <script>
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbyQmka6T9XSLXnmJOoIjgaku6TMKasaE3F7nBtaPDsWqOePKJ8lIbTiSuPjvZdzX-MFvA/exec";
 const quizzes = [
-  {id:"lesson-2026-11-09",date:"09.11.2026",title:"Числа, уравнения и геометрия",questions:["Вычислите: 4,5 · 2 − 3,2","Решите уравнение: 3x − 7 = 11","Найдите 15% от 240","Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу","Найдите меньший корень: x² − 5x + 6 = 0"]},
-  {id:"lesson-2026-11-13",date:"13.11.2026",title:"Дроби, проценты и уравнения",questions:["Вычислите: 7,2 : 0,6","Решите уравнение: 5x + 4 = 29","Найдите 18% от 150","Стороны прямоугольника равны 5 и 12. Найдите диагональ","Найдите меньший корень: x² − 7x + 12 = 0"]},
-  {id:"lesson-2026-11-20",date:"20.11.2026",title:"Вычисления и задачи ОГЭ",questions:["Вычислите: 3,6 · 2,5","Решите уравнение: 4x − 9 = 19","Найдите 12,5% от 80","Катеты прямоугольного треугольника равны 9 и 12. Найдите гипотенузу","Найдите меньший корень: x² − 9x + 20 = 0"]}
+  {
+    id:"lesson-2026-11-09",date:"09.11.2026",title:"Числа, уравнения и геометрия",
+    material:["Сначала выполняйте действия по порядку.","В линейном уравнении переносите известные члены и делите на коэффициент при x.","Для процента: число умножьте на процент и разделите на 100."],
+    questions:[
+      {text:"Вычислите: 4,5 · 2 − 3,2",answer:"5.8",explanation:"Сначала 4,5 · 2 = 9, затем 9 − 3,2 = 5,8."},
+      {text:"Решите уравнение: 3x − 7 = 11",answer:"6",explanation:"Переносим: 3x = 18, затем x = 18 : 3 = 6."},
+      {text:"Найдите 15% от 240",answer:"36",explanation:"240 · 15 : 100 = 240 · 0,15 = 36."},
+      {text:"Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу",answer:"10",explanation:"По теореме Пифагора c² = 6² + 8² = 100, поэтому c = 10."},
+      {text:"Найдите меньший корень: x² − 5x + 6 = 0",answer:"2",explanation:"Разложение: (x − 2)(x − 3) = 0, корни 2 и 3. Меньший корень: 2."}
+    ]
+  },
+  {
+    id:"lesson-2026-11-13",date:"13.11.2026",title:"Дроби, проценты и уравнения",
+    material:["При делении десятичных дробей перенесите запятую так, чтобы делитель стал целым.","Для решения уравнения сначала соберите известные члены в одной стороне.","Диагональ прямоугольника находится по теореме Пифагора."],
+    questions:[
+      {text:"Вычислите: 7,2 : 0,6",answer:"12",explanation:"7,2 : 0,6 = 72 : 6 = 12."},
+      {text:"Решите уравнение: 5x + 4 = 29",answer:"5",explanation:"5x = 29 − 4 = 25, значит x = 25 : 5 = 5."},
+      {text:"Найдите 18% от 150",answer:"27",explanation:"150 · 18 : 100 = 150 · 0,18 = 27."},
+      {text:"Стороны прямоугольника равны 5 и 12. Найдите диагональ",answer:"13",explanation:"d² = 5² + 12² = 169, поэтому d = 13."},
+      {text:"Найдите меньший корень: x² − 7x + 12 = 0",answer:"3",explanation:"(x − 3)(x − 4) = 0, корни 3 и 4. Меньший корень: 3."}
+    ]
+  },
+  {
+    id:"lesson-2026-11-20",date:"20.11.2026",title:"Вычисления и задачи ОГЭ",
+    material:["При умножении десятичных дробей сначала умножьте числа без запятых.","Умножение на 12,5% удобно заменить умножением на 1/8.","Перед ответом проверьте, какой корень требуется: меньший или больший."],
+    questions:[
+      {text:"Вычислите: 3,6 · 2,5",answer:"9",explanation:"3,6 · 2,5 = 36 : 10 · 25 : 10 = 9."},
+      {text:"Решите уравнение: 4x − 9 = 19",answer:"7",explanation:"4x = 19 + 9 = 28, значит x = 28 : 4 = 7."},
+      {text:"Найдите 12,5% от 80",answer:"10",explanation:"12,5% = 1/8, поэтому 80 : 8 = 10."},
+      {text:"Катеты прямоугольного треугольника равны 9 и 12. Найдите гипотенузу",answer:"15",explanation:"По теореме Пифагора c² = 9² + 12² = 225, поэтому c = 15."},
+      {text:"Найдите меньший корень: x² − 9x + 20 = 0",answer:"4",explanation:"(x − 4)(x − 5) = 0, корни 4 и 5. Меньший корень: 4."}
+    ]
+  }
 ];
 const icons = {
   calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>',
@@ -388,11 +434,24 @@ function openQuiz(quiz){
     label.className="field-label";
     const number=document.createElement("span");
     number.className="question-number";number.textContent=String(index+1);
-    label.append(number,document.createTextNode(question));
+    label.append(number,document.createTextNode(question.text));
     const input=document.createElement("input");
     input.name="q"+(index+1);input.required=true;input.inputMode="decimal";input.autocomplete="off";input.placeholder="Введите ответ";
     label.append(input);questionList.append(label);
   });
+  const material=document.getElementById("lesson-material");
+  material.replaceChildren();
+  const materialTitle=document.createElement("h2");
+  materialTitle.textContent="Материал к занятию";
+  const materialIntro=document.createElement("p");
+  materialIntro.textContent="Повторите правила перед началом теста:";
+  const materialList=document.createElement("ul");
+  quiz.material.forEach(item=>{const li=document.createElement("li");li.textContent=item;materialList.append(li);});
+  const startRow=document.createElement("div");startRow.className="start-row";
+  const startButton=document.createElement("button");startButton.type="button";startButton.className="primary-button";startButton.textContent="Начать тест";
+  startButton.addEventListener("click",()=>{material.hidden=true;form.hidden=false;form.querySelector("input[name=name]")?.focus();});
+  startRow.append(startButton);material.append(materialTitle,materialIntro,materialList,startRow);
+  form.hidden=true;
   form.reset();
   form.querySelector("button[type=submit]").disabled=false;
   message.textContent="";message.className="message";
@@ -426,8 +485,35 @@ form.addEventListener("submit",async event=>{
     const previous=progress.completed[activeQuiz.id];
     progress.completed[activeQuiz.id]={attempts:(previous?.attempts||0)+1,lastSubmitted:new Date().toISOString()};
     saveProgress(progress);refreshDashboard();
+    const data=Object.fromEntries(new FormData(form));
+    let score=0;
+    activeQuiz.questions.forEach((question,index)=>{
+      const answer=String(data["q"+(index+1)]||"").replace(/\s/g,"").replace(",",".").replace("−","-");
+      const correct=String(question.answer).replace(",",".");
+      const ok=answer!==""&&Number(answer)===Number(correct);
+      if(ok)score++;
+      const label=form.querySelectorAll(".field-label")[index+1];
+      if(!label)return;
+      label.classList.toggle("answer-correct",ok);
+      label.classList.toggle("answer-wrong",!ok);
+      const input=label.querySelector("input");
+      input.setAttribute("readonly","readonly");
+      const oldResult=label.querySelector(".answer-result");
+      if(oldResult)oldResult.remove();
+      const result=document.createElement("span");
+      result.className="answer-result "+(ok?"correct":"wrong");
+      result.textContent=ok?"Верно · ответ: "+question.answer:"Ошибка · правильный ответ: "+question.answer;
+      label.append(result);
+      const explanation=document.createElement("details");
+      explanation.className="explanation";
+      const summary=document.createElement("summary");
+      summary.textContent="Как решается";
+      const text=document.createElement("p");
+      text.textContent=question.explanation;
+      explanation.append(summary,text);label.append(explanation);
+    });
     message.className="message success";
-    message.textContent="Работа за "+activeQuiz.date+" отправлена преподавателю. Её можно пройти ещё раз.";
+    message.textContent="Работа за "+activeQuiz.date+" отправлена. Результат: "+score+" из "+activeQuiz.questions.length+".";
   }catch(error){
     message.className="message error";
     message.textContent="Не удалось отправить. Проверьте интернет и попробуйте ещё раз.";
