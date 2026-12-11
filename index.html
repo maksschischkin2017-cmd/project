@@ -554,6 +554,12 @@ function refreshDashboard(){
   renderAssignmentList(document.getElementById("stats-assignments"));
 }
 function switchView(name){
+  if(name!=="teacher"&&document.getElementById("page-teacher")&&!document.getElementById("page-teacher").hidden){
+    teacherPin="";
+    try{sessionStorage.removeItem("oge-math-teacher-pin");}catch{}
+    document.getElementById("teacher-login").hidden=false;
+    document.getElementById("teacher-content").hidden=true;
+  }
   document.querySelectorAll(".page").forEach(page=>page.hidden=page.id!=="page-"+name);
   document.getElementById("app").classList.toggle("login-mode",name==="login");
   document.querySelectorAll(".nav-button").forEach(button=>{
@@ -617,11 +623,15 @@ function openQuiz(quiz){
   message.textContent="";message.className="message";
   switchView("quiz");
 }
-document.getElementById("navigation").addEventListener("click",event=>{
+document.getElementById("navigation").addEventListener("click",async event=>{
   const button=event.target.closest("[data-view]");
   if(!button)return;
-  switchView(button.dataset.view);
-  if(button.dataset.view==="teacher")openTeacherMode();
+  if(button.dataset.view==="teacher"){
+    switchView("teacher");
+    await openTeacherMode();
+  }else{
+    switchView(button.dataset.view);
+  }
 });
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
   currentFilter=button.dataset.filter;
