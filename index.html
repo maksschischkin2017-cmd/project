@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренировка ОГЭ по математике</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7e9ee;--sheet:#fff;--ink:#22202a;--line:#b8325c}
+@media(prefers-color-scheme:dark){:root{--bg:#1d171b;--sheet:#2a2228;--ink:#f3e9ee;--line:#f0789c}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:17px/1.5 Verdana,sans-serif}
+main{max-width:620px;margin:auto;background:var(--sheet);border:2px solid var(--line);padding:20px}
+h1{font-size:22px;margin:0 0 12px;color:var(--line)}
+label{display:block;padding:14px 0;border-top:1px solid var(--line)}
+input{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:10px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line)}
+button{width:100%;padding:14px;font:inherit;background:var(--line);color:var(--sheet);border:0;cursor:pointer}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<main>
+<h1>Тренировка ОГЭ по математике</h1>
+<form id="f">
+<label>Имя и фамилия<input name="name" required maxlength="60"></label>
+<label>1. Вычислите: 4,5 · 2 − 3,2<input name="q1" required></label>
+<label>2. Решите уравнение: 3x − 7 = 11<input name="q2" required></label>
+<label>3. Найдите 15% от 240<input name="q3" required></label>
+<label>4. Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу<input name="q4" required></label>
+<label>5. Найдите меньший корень: x² − 5x + 6 = 0<input name="q5" required></label>
+<button>Отправить на проверку</button>
+</form>
+<p id="msg" role="status"></p>
+</main>
+<script>
+// Вставьте сюда ссылку из Google Apps Script
+const URL_SCRIPT = "ВСТАВЬТЕ_ССЫЛКУ";
+
+const f = document.getElementById("f"), msg = document.getElementById("msg");
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = f.querySelector("button");
+  btn.disabled = true;
+  msg.textContent = "Отправляем…";
+  try {
+    const r = await fetch(URL_SCRIPT, {method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(f)))});
+    if (!(await r.json()).ok) throw new Error();
+    msg.textContent = "Работа отправлена преподавателю.";
+  } catch (err) {
+    msg.textContent = "Не отправилось. Проверьте интернет и нажмите кнопку ещё раз.";
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
