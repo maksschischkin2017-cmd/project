@@ -10,40 +10,152 @@
 body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:17px/1.5 Verdana,sans-serif}
 main{max-width:620px;margin:auto;background:var(--sheet);border:2px solid var(--line);padding:20px}
 h1{font-size:22px;margin:0 0 12px;color:var(--line)}
+h2{font-size:19px;margin:0 0 8px}
+.eyebrow{margin:0 0 4px;color:var(--line);font-size:13px;font-weight:bold}
+.intro{margin:0 0 16px}
+.assignment-list{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.assignment{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px;text-align:left;color:var(--ink);background:transparent;border:1px solid var(--line)}
+.assignment:hover,.assignment:focus-visible{background:var(--bg)}
+.assignment-date{font-weight:bold;white-space:nowrap}
+.assignment-title{font-size:14px;text-align:right}
+.back{margin:0 0 16px;padding:0;color:var(--line);background:none;border:0}
+.quiz-meta{margin:0 0 10px;color:var(--line)}
 label{display:block;padding:14px 0;border-top:1px solid var(--line)}
 input{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:10px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line)}
-button{width:100%;padding:14px;font:inherit;background:var(--line);color:var(--sheet);border:0;cursor:pointer}
+.submit{width:100%;padding:14px;background:var(--line);color:var(--sheet);border:0}
 button:disabled{opacity:.5}
+#msg{min-height:1.5em}
+@media(max-width:420px){body{padding:10px}main{padding:16px}.assignment{align-items:flex-start;flex-direction:column;gap:4px}.assignment-title{text-align:left}}
 </style>
 </head>
 <body>
 <main>
-<h1>Тренировка ОГЭ по математике</h1>
+<p class="eyebrow">ОГЭ · МАТЕМАТИКА</p>
+<h1>Домашние задания</h1>
+<section id="home">
+<p class="intro">Выберите дату занятия</p>
+<div class="assignment-list" id="assignments"></div>
+</section>
+<section id="quiz" hidden>
+<button class="back" id="back" type="button">← К заданиям</button>
+<h2 id="quiz-title"></h2>
+<p class="quiz-meta" id="quiz-meta"></p>
 <form id="f">
 <label>Имя и фамилия<input name="name" required maxlength="60"></label>
-<label>1. Вычислите: 4,5 · 2 − 3,2<input name="q1" required></label>
-<label>2. Решите уравнение: 3x − 7 = 11<input name="q2" required></label>
-<label>3. Найдите 15% от 240<input name="q3" required></label>
-<label>4. Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу<input name="q4" required></label>
-<label>5. Найдите меньший корень: x² − 5x + 6 = 0<input name="q5" required></label>
-<button>Отправить на проверку</button>
+<div id="questions"></div>
+<button class="submit">Отправить на проверку</button>
 </form>
+</section>
 <p id="msg" role="status"></p>
 </main>
 <script>
 // Вставьте сюда ссылку из Google Apps Script
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbyQmka6T9XSLXnmJOoIjgaku6TMKasaE3F7nBtaPDsWqOePKJ8lIbTiSuPjvZdzX-MFvA/exec";
 
-const f = document.getElementById("f"), msg = document.getElementById("msg");
+const quizzes = [
+  {
+    id: "lesson-2026-11-09",
+    date: "09.11.2026",
+    title: "Числа, уравнения и геометрия",
+    questions: [
+      "Вычислите: 4,5 · 2 − 3,2",
+      "Решите уравнение: 3x − 7 = 11",
+      "Найдите 15% от 240",
+      "Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу",
+      "Найдите меньший корень: x² − 5x + 6 = 0"
+    ]
+  },
+  {
+    id: "lesson-2026-11-13",
+    date: "13.11.2026",
+    title: "Дроби, проценты и уравнения",
+    questions: [
+      "Вычислите: 7,2 : 0,6",
+      "Решите уравнение: 5x + 4 = 29",
+      "Найдите 18% от 150",
+      "Стороны прямоугольника равны 5 и 12. Найдите диагональ",
+      "Найдите меньший корень: x² − 7x + 12 = 0"
+    ]
+  },
+  {
+    id: "lesson-2026-11-20",
+    date: "20.11.2026",
+    title: "Вычисления и задачи ОГЭ",
+    questions: [
+      "Вычислите: 3,6 · 2,5",
+      "Решите уравнение: 4x − 9 = 19",
+      "Найдите 12,5% от 80",
+      "Катеты прямоугольного треугольника равны 9 и 12. Найдите гипотенузу",
+      "Найдите меньший корень: x² − 9x + 20 = 0"
+    ]
+  }
+];
+
+const f = document.getElementById("f");
+const msg = document.getElementById("msg");
+const home = document.getElementById("home");
+const quizView = document.getElementById("quiz");
+const questionList = document.getElementById("questions");
+let activeQuiz = null;
+
+quizzes.forEach(quiz => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "assignment";
+  const date = document.createElement("span");
+  date.className = "assignment-date";
+  date.textContent = quiz.date;
+  const title = document.createElement("span");
+  title.className = "assignment-title";
+  title.textContent = quiz.title;
+  button.append(date, title);
+  button.addEventListener("click", () => openQuiz(quiz));
+  document.getElementById("assignments").append(button);
+});
+
+function openQuiz(quiz) {
+  activeQuiz = quiz;
+  document.getElementById("quiz-title").textContent = quiz.title;
+  document.getElementById("quiz-meta").textContent = "Занятие: " + quiz.date;
+  questionList.replaceChildren();
+  quiz.questions.forEach((question, index) => {
+    const label = document.createElement("label");
+    label.append(document.createTextNode((index + 1) + ". " + question));
+    const input = document.createElement("input");
+    input.name = "q" + (index + 1);
+    input.required = true;
+    input.inputMode = "decimal";
+    label.append(input);
+    questionList.append(label);
+  });
+  f.reset();
+  f.querySelector(".submit").disabled = false;
+  msg.textContent = "";
+  home.hidden = true;
+  quizView.hidden = false;
+}
+
+document.getElementById("back").addEventListener("click", () => {
+  quizView.hidden = true;
+  home.hidden = false;
+  activeQuiz = null;
+  f.reset();
+  msg.textContent = "";
+});
+
 f.addEventListener("submit", async e => {
   e.preventDefault();
+  if (!activeQuiz) return;
   const btn = f.querySelector("button");
   btn.disabled = true;
   msg.textContent = "Отправляем…";
   try {
-    const r = await fetch(URL_SCRIPT, {method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(f)))});
+    const answers = Object.fromEntries(new FormData(f));
+    answers.testId = activeQuiz.id;
+    const r = await fetch(URL_SCRIPT, {method: "POST", body: JSON.stringify(answers)});
     if (!(await r.json()).ok) throw new Error();
-    msg.textContent = "Работа отправлена преподавателю.";
+    msg.textContent = "Работа за " + activeQuiz.date + " отправлена преподавателю.";
   } catch (err) {
     msg.textContent = "Не отправилось. Проверьте интернет и нажмите кнопку ещё раз.";
     btn.disabled = false;
