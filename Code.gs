@@ -18,7 +18,7 @@ function doPost(e) {
     '</p><table border="1" cellpadding="6"><tr><th>№</th><th>Ответ ученика</th><th>Правильный</th><th>Итог</th></tr>' +
     rows + "</table>";
   MailApp.sendEmail({
-    to: Session.getEffectiveUser().getEmail(),
+    to: "maks.schischkin2@yandex.ru",
     subject: "ОГЭ: " + String(d.name).slice(0, 60) + ", " + score + "/" + KEY.length,
     body: "Бланк во вложении.",
     attachments: [Utilities.newBlob(html, "text/html", "blank.html")]
