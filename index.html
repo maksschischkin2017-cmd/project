@@ -3,164 +3,452 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тренировка ОГЭ по математике</title>
+<meta name="theme-color" content="#f8f7ff">
+<title>ОГЭ по математике · кабинет ученика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f7e9ee;--sheet:#fff;--ink:#22202a;--line:#b8325c}
-@media(prefers-color-scheme:dark){:root{--bg:#1d171b;--sheet:#2a2228;--ink:#f3e9ee;--line:#f0789c}}
-body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:17px/1.5 Verdana,sans-serif}
-main{max-width:620px;margin:auto;background:var(--sheet);border:2px solid var(--line);padding:20px}
-h1{font-size:22px;margin:0 0 12px;color:var(--line)}
-h2{font-size:19px;margin:0 0 8px}
-.eyebrow{margin:0 0 4px;color:var(--line);font-size:13px;font-weight:bold}
-.intro{margin:0 0 16px}
-.assignment-list{display:grid;gap:10px}
-button{font:inherit;cursor:pointer}
-.assignment{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px;text-align:left;color:var(--ink);background:transparent;border:1px solid var(--line)}
-.assignment:hover,.assignment:focus-visible{background:var(--bg)}
-.assignment-date{font-weight:bold;white-space:nowrap}
-.assignment-title{font-size:14px;text-align:right}
-.back{margin:0 0 16px;padding:0;color:var(--line);background:none;border:0}
-.quiz-meta{margin:0 0 10px;color:var(--line)}
-label{display:block;padding:14px 0;border-top:1px solid var(--line)}
-input{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:10px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line)}
-.submit{width:100%;padding:14px;background:var(--line);color:var(--sheet);border:0}
-button:disabled{opacity:.5}
-#msg{min-height:1.5em}
-@media(max-width:420px){body{padding:10px}main{padding:16px}.assignment{align-items:flex-start;flex-direction:column;gap:4px}.assignment-title{text-align:left}}
+:root{
+  color-scheme:light;
+  --bg:#f8f7ff;
+  --surface:#fff;
+  --surface-soft:#fcfbff;
+  --primary:#7055d9;
+  --primary-light:#eee9ff;
+  --text:#211b50;
+  --text-secondary:#8580a8;
+  --border:#e9e3fa;
+  --mint:#e7f5ef;
+  --mint-ink:#39856b;
+  --amber:#fff3dc;
+  --amber-ink:#a56c18;
+  --radius-card:20px;
+  --radius-button:13px;
+  --radius-input:11px;
+  --shadow-card:0 8px 28px rgba(61,42,128,.07);
+  --sidebar-width:248px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#171526;
+  --surface:#211f34;
+  --surface-soft:#1d1b30;
+  --primary:#ad9aff;
+  --primary-light:#302b4d;
+  --text:#f2efff;
+  --text-secondary:#aaa4c8;
+  --border:#39344f;
+  --mint:#20382f;
+  --mint-ink:#83d6b2;
+  --amber:#3c3221;
+  --amber-ink:#f0c77e;
+  --shadow-card:0 8px 28px rgba(0,0,0,.18);
+}
+@media(prefers-color-scheme:dark){
+  :root[data-theme="system"]{
+    color-scheme:dark;
+    --bg:#171526;--surface:#211f34;--surface-soft:#1d1b30;--primary:#ad9aff;
+    --primary-light:#302b4d;--text:#f2efff;--text-secondary:#aaa4c8;--border:#39344f;
+    --mint:#20382f;--mint-ink:#83d6b2;--amber:#3c3221;--amber-ink:#f0c77e;
+    --shadow-card:0 8px 28px rgba(0,0,0,.18);
+  }
+}
+*{box-sizing:border-box}
+body{min-width:320px;margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Manrope,"Trebuchet MS",sans-serif}
+button,input,select{font:inherit}
+button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 36%,transparent);outline-offset:2px}
+.app-shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:5;display:flex;width:var(--sidebar-width);flex-direction:column;padding:26px 18px 20px;border-right:1px solid var(--border);background:var(--surface-soft)}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px;font-weight:800;font-size:16px}
+.brand-mark,.section-icon,.nav-icon,.calendar-icon,.stat-icon{display:grid;flex:none;place-items:center;color:var(--primary);background:var(--primary-light)}
+.brand-mark{width:40px;height:40px;border-radius:13px}
+.brand-mark svg{width:23px;height:23px}
+.brand small{display:block;color:var(--text-secondary);font-size:11px;font-weight:600}
+.nav-list{display:grid;gap:7px}
+.nav-button{display:flex;min-height:48px;align-items:center;gap:13px;padding:0 13px;border:0;border-radius:13px;background:transparent;color:var(--text-secondary);text-align:left;font-weight:700;transition:background .18s,color .18s,transform .18s}
+.nav-button:hover{background:var(--primary-light);color:var(--primary)}
+.nav-button.active{background:var(--primary-light);color:var(--primary)}
+.nav-icon{width:25px;height:25px;background:transparent;color:currentColor}
+.nav-icon svg{width:22px;height:22px}
+.sidebar-note{margin-top:auto;padding:16px 13px;border-top:1px solid var(--border);color:var(--text-secondary);font-size:12px}
+.sidebar-note strong{display:block;margin-bottom:3px;color:var(--text);font-size:13px}
+.workspace{min-height:100vh;margin-left:var(--sidebar-width);padding:38px clamp(22px,4vw,58px) 56px}
+.content{width:min(100%,1120px);margin:0 auto}
+.page{animation:appear .32s ease both}
+.page[hidden]{display:none}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.welcome{position:relative;display:flex;min-height:174px;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;padding:0 14px 26px}
+.welcome-copy{position:relative;z-index:1;max-width:700px}
+.eyebrow{margin:0 0 7px;color:var(--primary);font-size:12px;font-weight:800;text-transform:uppercase}
+h1{margin:0;color:var(--text);font-size:40px;line-height:1.2;font-weight:800}
+.welcome p:last-child{margin:10px 0 0;color:var(--text-secondary);font-size:19px}
+.math-art{position:relative;display:grid;width:220px;height:142px;flex:none;place-items:center;color:var(--primary)}
+.math-art::before{position:absolute;inset:12px 0 8px 18px;border:1px solid var(--border);border-radius:42% 58% 47% 53%;content:"";transform:rotate(-8deg)}
+.math-art::after{position:absolute;right:4px;bottom:0;width:74px;height:74px;border:1px solid var(--border);border-radius:17px;background:var(--surface);content:"";transform:rotate(9deg)}
+.math-symbol{position:absolute;font-weight:800;line-height:1}
+.math-symbol.root{left:32px;top:17px;font-size:63px}
+.math-symbol.pi{right:40px;top:9px;font-size:46px}
+.math-symbol.square{left:85px;bottom:10px;font-size:30px}
+.math-calc{position:absolute;z-index:1;right:16px;bottom:11px;width:56px;height:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px;border:2px solid var(--primary);border-radius:11px;background:var(--primary-light);transform:rotate(9deg)}
+.math-calc span{border-radius:3px;background:var(--primary);opacity:.72}
+.surface{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-card)}
+.assignment-panel{padding:25px 28px 28px}
+.section-heading{display:flex;align-items:flex-start;gap:15px;margin-bottom:21px}
+.section-icon{width:48px;height:48px;border-radius:15px}
+.section-icon svg{width:24px;height:24px}
+h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
+.section-heading p{margin:5px 0 0;color:var(--text-secondary);font-size:15px}
+.assignment-list{display:grid;gap:11px}
+.assignment{display:grid;width:100%;grid-template-columns:48px minmax(128px,168px) 1px minmax(0,1fr) 42px;align-items:center;gap:16px;min-height:78px;padding:12px 17px;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-align:left;transition:border-color .18s,background .18s,transform .18s}
+.assignment:hover{border-color:var(--primary);background:var(--surface-soft);transform:translateY(-1px)}
+.calendar-icon{width:42px;height:42px;border-radius:13px}
+.calendar-icon svg{width:21px;height:21px}
+.assignment-date{font-size:16px;font-weight:800;white-space:nowrap}
+.assignment-divider{width:1px;height:36px;background:var(--border)}
+.assignment-title{overflow:hidden;color:var(--text);font-size:15px;font-weight:600;text-overflow:ellipsis}
+.assignment-arrow{display:grid;width:40px;height:40px;place-items:center;border-radius:50%;background:var(--primary-light);color:var(--primary)}
+.assignment-arrow svg{width:21px;height:21px}
+.assignment-status{grid-column:2/5;margin-top:-3px;color:var(--mint-ink);font-size:12px;font-weight:700}
+.section-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 15px}
+.section-toolbar h2{font-size:20px}
+.count-label{color:var(--text-secondary);font-size:13px}
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:13px;background:var(--surface-soft)}
+.tab{padding:8px 13px;border:0;border-radius:10px;background:transparent;color:var(--text-secondary);font-size:13px;font-weight:700}
+.tab.active{background:var(--primary);color:#fff}
+.empty-state{padding:28px 18px;border:1px dashed var(--border);border-radius:15px;color:var(--text-secondary);text-align:center}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.stat-card{padding:22px}
+.stat-top{display:flex;align-items:center;gap:13px}
+.stat-icon{width:44px;height:44px;border-radius:14px}
+.stat-icon svg{width:22px;height:22px}
+.stat-value{font-size:28px;font-weight:800;line-height:1.1}
+.stat-label{margin-top:4px;color:var(--text-secondary);font-size:13px}
+.progress-track{height:9px;margin-top:20px;overflow:hidden;border-radius:99px;background:var(--primary-light)}
+.progress-fill{height:100%;border-radius:inherit;background:var(--primary);transition:width .35s ease}
+.stat-foot{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--text-secondary);font-size:12px}
+.view-header{margin:4px 0 24px}
+.view-header h1{font-size:32px}
+.view-header p{margin:7px 0 0;color:var(--text-secondary);font-size:15px}
+.settings-list{display:grid;gap:0;padding:4px 22px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:0}
+.setting-copy strong{display:block;font-size:15px}
+.setting-copy span{display:block;margin-top:3px;color:var(--text-secondary);font-size:13px}
+.select{min-width:180px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-input);background:var(--surface);color:var(--text)}
+.danger-button{padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-button);background:var(--surface);color:#b24f5f;font-size:13px;font-weight:700}
+.quiz-wrap{max-width:800px;margin:0 auto}
+.back-button{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:8px 0;border:0;background:transparent;color:var(--primary);font-weight:800}
+.back-button svg{width:20px;height:20px}
+.quiz-heading{margin-bottom:20px}
+.quiz-heading h1{font-size:32px}
+.quiz-meta{margin:7px 0 0;color:var(--text-secondary)}
+.quiz-progress{display:flex;align-items:center;gap:12px;margin-top:19px;color:var(--text-secondary);font-size:13px;font-weight:700}
+.quiz-progress .progress-track{flex:1;margin:0}
+.quiz-card{padding:20px 28px 27px}
+.field-label{display:block;padding:18px 0;border-bottom:1px solid var(--border);font-weight:700}
+.field-label:first-child{padding-top:4px}
+.field-label input{display:block;width:100%;height:48px;margin-top:10px;padding:0 13px;border:1px solid var(--border);border-radius:var(--radius-input);background:var(--surface-soft);color:var(--text);font-size:15px;font-weight:500}
+.field-label input::placeholder{color:var(--text-secondary)}
+.question-number{display:inline-grid;width:28px;height:28px;place-items:center;margin-right:8px;border-radius:9px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:800;vertical-align:middle}
+.submit-row{display:flex;align-items:center;gap:16px;margin-top:23px}
+.primary-button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:9px;padding:0 20px;border:0;border-radius:var(--radius-button);background:var(--primary);color:#fff;font-weight:800;box-shadow:0 5px 14px rgba(112,85,217,.2);transition:transform .18s,filter .18s}
+.primary-button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.primary-button svg{width:18px;height:18px}
+.primary-button:disabled{cursor:wait;opacity:.65;transform:none}
+.message{min-height:24px;margin:15px 0 0;color:var(--text-secondary);font-size:14px;font-weight:700}
+.message.success{color:var(--mint-ink)}
+.message.error{color:#b24f5f}
+.helper-note{margin:22px 0 0;color:var(--text-secondary);font-size:12px}
+.mobile-brand{display:none}
+@media(max-width:900px){
+  :root{--sidebar-width:208px}
+  .workspace{padding:30px 24px 44px}
+  .welcome{min-height:150px}
+  h1{font-size:34px}
+  .math-art{width:170px;transform:scale(.88);transform-origin:right center}
+  .assignment-panel{padding:22px}
+  .assignment{grid-template-columns:42px minmax(116px,140px) 1px minmax(0,1fr) 38px;gap:12px;padding:11px 13px}
+}
+@media(max-width:650px){
+  .sidebar{position:fixed;inset:auto 0 0;width:100%;height:70px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--border);border-right:0;background:var(--surface);box-shadow:0 -5px 20px rgba(48,34,100,.06)}
+  .brand,.sidebar-note{display:none}
+  .nav-list{height:100%;grid-template-columns:repeat(4,1fr);gap:3px}
+  .nav-button{min-height:54px;flex-direction:column;justify-content:center;gap:1px;padding:3px 2px;border-radius:11px;font-size:10px}
+  .nav-icon{width:23px;height:23px}
+  .nav-icon svg{width:20px;height:20px}
+  .workspace{margin:0;padding:23px 15px calc(94px + env(safe-area-inset-bottom))}
+  .welcome{min-height:145px;padding:0 2px 21px}
+  h1{font-size:30px}
+  .welcome p:last-child{max-width:360px;font-size:15px}
+  .math-art{display:none}
+  .section-heading{gap:12px;margin-bottom:17px}
+  .section-icon{width:42px;height:42px;border-radius:13px}
+  h2{font-size:20px}
+  .section-heading p{font-size:13px}
+  .assignment-panel{padding:18px 14px}
+  .assignment-list{gap:9px}
+  .assignment{grid-template-columns:38px minmax(0,1fr) 36px;gap:8px;min-height:67px;padding:9px 10px;border-radius:14px}
+  .calendar-icon{width:35px;height:35px;border-radius:11px}
+  .assignment-date{font-size:14px}
+  .assignment-divider{display:none}
+  .assignment-title{grid-column:2;grid-row:2;font-size:12px}
+  .assignment-arrow{grid-column:3;grid-row:1/3;width:34px;height:34px}
+  .assignment-status{grid-column:2;grid-row:3;margin:0;font-size:11px}
+  .section-toolbar{align-items:flex-start;flex-direction:column;margin-top:23px}
+  .stats-grid{grid-template-columns:1fr;gap:11px;margin-top:18px}
+  .stat-card{padding:18px}
+  .view-header h1,.quiz-heading h1{font-size:27px}
+  .quiz-card{padding:17px 16px 22px}
+  .field-label{font-size:14px}
+  .submit-row{align-items:stretch;flex-direction:column;gap:4px}
+  .primary-button{width:100%}
+  .setting-row{align-items:flex-start;flex-direction:column;gap:11px}
+  .select,.danger-button{width:100%}
+}
+@media(max-width:370px){
+  .workspace{padding-right:11px;padding-left:11px}
+  .assignment-panel{padding:15px 11px}
+  .tabs{width:100%}
+  .tab{flex:1;padding-right:6px;padding-left:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main>
-<p class="eyebrow">ОГЭ · МАТЕМАТИКА</p>
-<h1>Домашние задания</h1>
-<section id="home">
-<p class="intro">Выберите дату занятия</p>
-<div class="assignment-list" id="assignments"></div>
-</section>
-<section id="quiz" hidden>
-<button class="back" id="back" type="button">← К заданиям</button>
-<h2 id="quiz-title"></h2>
-<p class="quiz-meta" id="quiz-meta"></p>
-<form id="f">
-<label>Имя и фамилия<input name="name" required maxlength="60"></label>
-<div id="questions"></div>
-<button class="submit">Отправить на проверку</button>
-</form>
-</section>
-<p id="msg" role="status"></p>
-</main>
+<div class="app-shell" id="app">
+  <aside class="sidebar" aria-label="Навигация">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2"/></svg></span>
+      <span>Кабинет ученика<small>ОГЭ · математика</small></span>
+    </div>
+    <nav class="nav-list" id="navigation">
+      <button class="nav-button active" type="button" data-view="home"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Главная</span></button>
+      <button class="nav-button" type="button" data-view="assignments"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6m-6 4h6m-6 4h4"/><path d="M9 2h6v4H9z"/></svg></span><span>Мои задания</span></button>
+      <button class="nav-button" type="button" data-view="statistics"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11h4v9M10 20V5h4v15m2 0V9h4v11"/><path d="m4 7 5-4 4 3 6-4"/></svg></span><span>Статистика</span></button>
+      <button class="nav-button" type="button" data-view="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg></span><span>Настройки</span></button>
+    </nav>
+    <div class="sidebar-note"><strong>Подготовка к ОГЭ</strong>Решайте задания в удобном темпе</div>
+  </aside>
+
+  <main class="workspace"><div class="content">
+    <section class="page" id="page-home">
+      <header class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow">Ваш учебный кабинет</p>
+          <h1>Добро пожаловать!</h1>
+          <p>Выберите тему, чтобы продолжить подготовку по математике</p>
+        </div>
+        <div class="math-art" aria-hidden="true"><span class="math-symbol root">√</span><span class="math-symbol pi">π</span><span class="math-symbol square">x²</span><span class="math-calc"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+      </header>
+      <section class="surface assignment-panel" aria-labelledby="home-title">
+        <div class="section-heading">
+          <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2"/></svg></span>
+          <div><h2 id="home-title">Домашние задания</h2><p>Выберите дату занятия, чтобы открыть задание</p></div>
+        </div>
+        <div class="assignment-list" id="home-assignments"></div>
+      </section>
+      <section class="stats-grid" aria-label="Ваш прогресс">
+        <article class="surface stat-card"><div class="stat-top"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h17M8 16v-4h3v4m2 0V7h3v9m2 0v-6h3v6"/></svg></span><div><div class="stat-value" id="home-progress-value">0 / 3</div><div class="stat-label">заданий пройдено</div></div></div><div class="progress-track"><div class="progress-fill" id="home-progress-bar" style="width:0%"></div></div><div class="stat-foot"><span>Прогресс</span><span id="home-progress-percent">0%</span></div></article>
+        <article class="surface stat-card"><div class="stat-top"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="stat-value" id="home-attempts">0</div><div class="stat-label">отправленных работ</div></div></div><p class="stat-label">Ответы отправляются преподавателю на почту</p></article>
+      </section>
+    </section>
+
+    <section class="page" id="page-assignments" hidden>
+      <header class="view-header"><p class="eyebrow">Тренировочные варианты</p><h1>Мои задания</h1><p>Открывайте нужную дату и проходите тест повторно.</p></header>
+      <div class="section-toolbar"><h2>Список домашних заданий</h2><div class="tabs" role="group" aria-label="Фильтр заданий"><button class="tab active" type="button" data-filter="all">Все задания</button><button class="tab" type="button" data-filter="completed">Пройденные</button></div></div>
+      <div class="surface assignment-panel"><div class="assignment-list" id="all-assignments"></div></div>
+    </section>
+
+    <section class="page" id="page-statistics" hidden>
+      <header class="view-header"><p class="eyebrow">Ваш результат</p><h1>Статистика</h1><p>Сводка по пройденным заданиям на этом устройстве.</p></header>
+      <div class="stats-grid">
+        <article class="surface stat-card"><div class="stat-top"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h17M8 16v-4h3v4m2 0V7h3v9m2 0v-6h3v6"/></svg></span><div><div class="stat-value" id="stats-completed">0 / 3</div><div class="stat-label">уникальных заданий пройдено</div></div></div><div class="progress-track"><div class="progress-fill" id="stats-progress-bar" style="width:0%"></div></div><div class="stat-foot"><span>Общий прогресс</span><span id="stats-progress-percent">0%</span></div></article>
+        <article class="surface stat-card"><div class="stat-top"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="stat-value" id="stats-attempts">0</div><div class="stat-label">всего отправлено работ</div></div></div></article>
+      </div>
+      <div class="section-toolbar"><h2>По датам</h2></div><div class="surface assignment-panel"><div class="assignment-list" id="stats-assignments"></div></div>
+      <p class="helper-note">Статистика сохраняется только в браузере этого устройства. История писем остаётся в почте преподавателя.</p>
+    </section>
+
+    <section class="page" id="page-settings" hidden>
+      <header class="view-header"><p class="eyebrow">Персонализация</p><h1>Настройки</h1><p>Настройте отображение и локальный прогресс.</p></header>
+      <div class="surface settings-list">
+        <div class="setting-row"><div class="setting-copy"><strong>Оформление</strong><span>Выберите светлую тему или тему устройства</span></div><select class="select" id="theme-select" aria-label="Оформление"><option value="light">Светлая тема</option><option value="system">Как на устройстве</option><option value="dark">Тёмная тема</option></select></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Сбросить прогресс</strong><span>Удалить статистику, сохранённую в этом браузере</span></div><button class="danger-button" type="button" id="clear-progress">Сбросить</button></div>
+      </div>
+    </section>
+
+    <section class="page quiz-wrap" id="page-quiz" hidden>
+      <button class="back-button" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>К заданиям</button>
+      <header class="quiz-heading"><p class="eyebrow">Тренировочный вариант</p><h1 id="quiz-title"></h1><p class="quiz-meta" id="quiz-meta"></p><div class="quiz-progress"><span id="quiz-progress-label"></span><div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div></div></header>
+      <form class="surface quiz-card" id="quiz-form"><div id="questions"></div><div class="submit-row"><button class="primary-button" type="submit"><span>Отправить преподавателю</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div><p class="message" id="message" role="status" aria-live="polite"></p></form>
+    </section>
+  </div></main>
+</div>
 <script>
-// Вставьте сюда ссылку из Google Apps Script
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbyQmka6T9XSLXnmJOoIjgaku6TMKasaE3F7nBtaPDsWqOePKJ8lIbTiSuPjvZdzX-MFvA/exec";
-
 const quizzes = [
-  {
-    id: "lesson-2026-11-09",
-    date: "09.11.2026",
-    title: "Числа, уравнения и геометрия",
-    questions: [
-      "Вычислите: 4,5 · 2 − 3,2",
-      "Решите уравнение: 3x − 7 = 11",
-      "Найдите 15% от 240",
-      "Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу",
-      "Найдите меньший корень: x² − 5x + 6 = 0"
-    ]
-  },
-  {
-    id: "lesson-2026-11-13",
-    date: "13.11.2026",
-    title: "Дроби, проценты и уравнения",
-    questions: [
-      "Вычислите: 7,2 : 0,6",
-      "Решите уравнение: 5x + 4 = 29",
-      "Найдите 18% от 150",
-      "Стороны прямоугольника равны 5 и 12. Найдите диагональ",
-      "Найдите меньший корень: x² − 7x + 12 = 0"
-    ]
-  },
-  {
-    id: "lesson-2026-11-20",
-    date: "20.11.2026",
-    title: "Вычисления и задачи ОГЭ",
-    questions: [
-      "Вычислите: 3,6 · 2,5",
-      "Решите уравнение: 4x − 9 = 19",
-      "Найдите 12,5% от 80",
-      "Катеты прямоугольного треугольника равны 9 и 12. Найдите гипотенузу",
-      "Найдите меньший корень: x² − 9x + 20 = 0"
-    ]
-  }
+  {id:"lesson-2026-11-09",date:"09.11.2026",title:"Числа, уравнения и геометрия",questions:["Вычислите: 4,5 · 2 − 3,2","Решите уравнение: 3x − 7 = 11","Найдите 15% от 240","Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу","Найдите меньший корень: x² − 5x + 6 = 0"]},
+  {id:"lesson-2026-11-13",date:"13.11.2026",title:"Дроби, проценты и уравнения",questions:["Вычислите: 7,2 : 0,6","Решите уравнение: 5x + 4 = 29","Найдите 18% от 150","Стороны прямоугольника равны 5 и 12. Найдите диагональ","Найдите меньший корень: x² − 7x + 12 = 0"]},
+  {id:"lesson-2026-11-20",date:"20.11.2026",title:"Вычисления и задачи ОГЭ",questions:["Вычислите: 3,6 · 2,5","Решите уравнение: 4x − 9 = 19","Найдите 12,5% от 80","Катеты прямоугольного треугольника равны 9 и 12. Найдите гипотенузу","Найдите меньший корень: x² − 9x + 20 = 0"]}
 ];
-
-const f = document.getElementById("f");
-const msg = document.getElementById("msg");
-const home = document.getElementById("home");
-const quizView = document.getElementById("quiz");
-const questionList = document.getElementById("questions");
+const icons = {
+  calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+};
+const form = document.getElementById("quiz-form");
+const message = document.getElementById("message");
+const storageKey = "oge-math-progress-v1";
 let activeQuiz = null;
+let previousView = "assignments";
+let currentFilter = "all";
 
-quizzes.forEach(quiz => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "assignment";
-  const date = document.createElement("span");
-  date.className = "assignment-date";
-  date.textContent = quiz.date;
-  const title = document.createElement("span");
-  title.className = "assignment-title";
-  title.textContent = quiz.title;
-  button.append(date, title);
-  button.addEventListener("click", () => openQuiz(quiz));
-  document.getElementById("assignments").append(button);
-});
-
-function openQuiz(quiz) {
-  activeQuiz = quiz;
-  document.getElementById("quiz-title").textContent = quiz.title;
-  document.getElementById("quiz-meta").textContent = "Занятие: " + quiz.date;
-  questionList.replaceChildren();
-  quiz.questions.forEach((question, index) => {
-    const label = document.createElement("label");
-    label.append(document.createTextNode((index + 1) + ". " + question));
-    const input = document.createElement("input");
-    input.name = "q" + (index + 1);
-    input.required = true;
-    input.inputMode = "decimal";
-    label.append(input);
-    questionList.append(label);
-  });
-  f.reset();
-  f.querySelector(".submit").disabled = false;
-  msg.textContent = "";
-  home.hidden = true;
-  quizView.hidden = false;
+function readProgress(){
+  try{return JSON.parse(localStorage.getItem(storageKey)) || {completed:{},attempts:0};}
+  catch{return {completed:{},attempts:0};}
 }
-
-document.getElementById("back").addEventListener("click", () => {
-  quizView.hidden = true;
-  home.hidden = false;
-  activeQuiz = null;
-  f.reset();
-  msg.textContent = "";
+function saveProgress(progress){
+  try{localStorage.setItem(storageKey,JSON.stringify(progress));}
+  catch{}
+}
+function progressCount(progress){return quizzes.filter(quiz=>progress.completed[quiz.id]).length;}
+function renderAssignmentList(target,filter="all"){
+  target.replaceChildren();
+  const progress=readProgress();
+  const visible=quizzes.filter(quiz=>filter!=="completed"||progress.completed[quiz.id]);
+  if(!visible.length){
+    const empty=document.createElement("div");
+    empty.className="empty-state";
+    empty.textContent="Пока нет пройденных заданий. Выберите тест и отправьте ответы преподавателю.";
+    target.append(empty);
+    return;
+  }
+  visible.forEach(quiz=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="assignment";
+    button.setAttribute("aria-label",quiz.date+": "+quiz.title+". Открыть задание");
+    button.innerHTML='<span class="calendar-icon">'+icons.calendar+'</span><span class="assignment-date"></span><span class="assignment-divider"></span><span class="assignment-title"></span><span class="assignment-arrow">'+icons.arrow+'</span>';
+    button.querySelector(".assignment-date").textContent=quiz.date;
+    button.querySelector(".assignment-title").textContent=quiz.title;
+    button.addEventListener("click",()=>openQuiz(quiz));
+    target.append(button);
+    const record=progress.completed[quiz.id];
+    if(record){
+      const status=document.createElement("span");
+      status.className="assignment-status";
+      status.textContent="Пройдено · попыток: "+record.attempts;
+      button.append(status);
+    }
+  });
+}
+function refreshDashboard(){
+  const progress=readProgress();
+  const complete=progressCount(progress);
+  const percent=Math.round(complete/quizzes.length*100);
+  document.getElementById("home-progress-value").textContent=complete+" / "+quizzes.length;
+  document.getElementById("home-progress-percent").textContent=percent+"%";
+  document.getElementById("home-progress-bar").style.width=percent+"%";
+  document.getElementById("home-attempts").textContent=progress.attempts;
+  document.getElementById("stats-completed").textContent=complete+" / "+quizzes.length;
+  document.getElementById("stats-attempts").textContent=progress.attempts;
+  document.getElementById("stats-progress-percent").textContent=percent+"%";
+  document.getElementById("stats-progress-bar").style.width=percent+"%";
+  renderAssignmentList(document.getElementById("home-assignments"));
+  renderAssignmentList(document.getElementById("all-assignments"),currentFilter);
+  renderAssignmentList(document.getElementById("stats-assignments"));
+}
+function switchView(name){
+  document.querySelectorAll(".page").forEach(page=>page.hidden=page.id!=="page-"+name);
+  document.querySelectorAll(".nav-button").forEach(button=>{
+    const active=button.dataset.view===name||(name==="quiz"&&button.dataset.view===previousView);
+    button.classList.toggle("active",active);
+    if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openQuiz(quiz){
+  previousView=document.getElementById("page-home").hidden?"assignments":"home";
+  activeQuiz=quiz;
+  document.getElementById("quiz-title").textContent=quiz.title;
+  document.getElementById("quiz-meta").textContent="Занятие · "+quiz.date;
+  document.getElementById("quiz-progress-label").textContent=quiz.questions.length+" заданий";
+  document.getElementById("quiz-progress-bar").style.width="100%";
+  const questionList=document.getElementById("questions");
+  questionList.replaceChildren();
+  const nameLabel=document.createElement("label");
+  nameLabel.className="field-label";
+  nameLabel.textContent="Имя и фамилия";
+  const nameInput=document.createElement("input");
+  nameInput.name="name";nameInput.required=true;nameInput.maxLength=60;nameInput.autocomplete="name";nameInput.placeholder="Например, Анна Иванова";
+  nameLabel.append(nameInput);questionList.append(nameLabel);
+  quiz.questions.forEach((question,index)=>{
+    const label=document.createElement("label");
+    label.className="field-label";
+    const number=document.createElement("span");
+    number.className="question-number";number.textContent=String(index+1);
+    label.append(number,document.createTextNode(question));
+    const input=document.createElement("input");
+    input.name="q"+(index+1);input.required=true;input.inputMode="decimal";input.autocomplete="off";input.placeholder="Введите ответ";
+    label.append(input);questionList.append(label);
+  });
+  form.reset();
+  form.querySelector("button[type=submit]").disabled=false;
+  message.textContent="";message.className="message";
+  switchView("quiz");
+}
+document.getElementById("navigation").addEventListener("click",event=>{
+  const button=event.target.closest("[data-view]");
+  if(!button)return;
+  switchView(button.dataset.view);
 });
-
-f.addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!activeQuiz) return;
-  const btn = f.querySelector("button");
-  btn.disabled = true;
-  msg.textContent = "Отправляем…";
-  try {
-    const answers = Object.fromEntries(new FormData(f));
-    answers.testId = activeQuiz.id;
-    const r = await fetch(URL_SCRIPT, {method: "POST", body: JSON.stringify(answers)});
-    if (!(await r.json()).ok) throw new Error();
-    msg.textContent = "Работа за " + activeQuiz.date + " отправлена преподавателю.";
-  } catch (err) {
-    msg.textContent = "Не отправилось. Проверьте интернет и нажмите кнопку ещё раз.";
-    btn.disabled = false;
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+  currentFilter=button.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(tab=>tab.classList.toggle("active",tab===button));
+  renderAssignmentList(document.getElementById("all-assignments"),currentFilter);
+}));
+document.getElementById("back").addEventListener("click",()=>{
+  form.reset();activeQuiz=null;message.textContent="";refreshDashboard();switchView(previousView);
+});
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!activeQuiz)return;
+  const submit=form.querySelector("button[type=submit]");
+  submit.disabled=true;message.className="message";message.textContent="Отправляем ответы…";
+  try{
+    const answers=Object.fromEntries(new FormData(form));
+    answers.testId=activeQuiz.id;
+    const response=await fetch(URL_SCRIPT,{method:"POST",body:JSON.stringify(answers)});
+    if(!(await response.json()).ok)throw new Error("Сервер не принял работу");
+    const progress=readProgress();
+    progress.attempts+=1;
+    const previous=progress.completed[activeQuiz.id];
+    progress.completed[activeQuiz.id]={attempts:(previous?.attempts||0)+1,lastSubmitted:new Date().toISOString()};
+    saveProgress(progress);refreshDashboard();
+    message.className="message success";
+    message.textContent="Работа за "+activeQuiz.date+" отправлена преподавателю. Её можно пройти ещё раз.";
+  }catch(error){
+    message.className="message error";
+    message.textContent="Не удалось отправить. Проверьте интернет и попробуйте ещё раз.";
+    submit.disabled=false;
   }
 });
+document.getElementById("theme-select").addEventListener("change",event=>{
+  document.documentElement.dataset.theme=event.target.value;
+  try{localStorage.setItem("oge-math-theme",event.target.value)}catch{}
+});
+document.getElementById("clear-progress").addEventListener("click",()=>{
+  if(!window.confirm("Удалить статистику прохождений на этом устройстве?"))return;
+  try{localStorage.removeItem(storageKey)}catch{}
+  refreshDashboard();
+});
+try{
+  const theme=localStorage.getItem("oge-math-theme")||"light";
+  document.documentElement.dataset.theme=theme;
+  document.getElementById("theme-select").value=theme;
+}catch{}
+refreshDashboard();
 </script>
 </body>
 </html>
