@@ -147,6 +147,33 @@ h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
 .select{min-width:180px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-input);background:var(--surface);color:var(--text)}
 .danger-button{padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-button);background:var(--surface);color:#b24f5f;font-size:13px;font-weight:700}
 .quiz-wrap{max-width:800px;margin:0 auto}
+.teacher-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:18px}
+.teacher-panel{padding:22px}
+.teacher-login{max-width:430px;margin:8vh auto}
+.teacher-login form{display:grid;gap:12px}
+.teacher-login input,.teacher-field input,.teacher-field textarea,.teacher-field select{width:100%;border:1px solid var(--border);border-radius:var(--radius-input);background:var(--surface-soft);color:var(--text)}
+.teacher-login input,.teacher-field input,.teacher-field select{height:48px;padding:0 13px}
+.teacher-field{display:grid;gap:7px;margin-bottom:15px}
+.teacher-field label{font-size:13px;font-weight:800}
+.teacher-field textarea{min-height:120px;padding:12px 13px;resize:vertical}
+.material-editor{min-height:170px;padding:12px 13px;border:1px solid var(--border);border-radius:var(--radius-input);background:var(--surface-soft);overflow:auto}
+.editor-tools{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.editor-tools button{min-height:36px;padding:0 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:12px;font-weight:800}
+.question-editor{display:grid;gap:10px}
+.question-row{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface-soft)}
+.question-row textarea,.question-row input,.question-row select{width:100%;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}
+.question-row input,.question-row select{height:42px;padding:0 10px}
+.question-row textarea{min-height:70px;padding:9px 10px;resize:vertical}
+.question-row .wide{grid-column:1/-1}
+.question-remove{position:absolute;right:8px;top:-10px;width:26px;height:26px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:#b24f5f}
+.publish-row{display:flex;align-items:center;gap:9px;margin:16px 0}
+.submission-list{display:grid;gap:10px}
+.submission-row{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-soft)}
+.submission-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.submission-actions{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.submission-actions select,.submission-actions input{height:42px;border:1px solid var(--border);border-radius:9px;padding:0 10px;background:var(--surface);color:var(--text)}
+@media(max-width:900px){.teacher-grid{grid-template-columns:1fr}.submission-actions{grid-template-columns:1fr}.stats-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.nav-list{grid-template-columns:repeat(5,1fr)}.question-row{grid-template-columns:1fr}.submission-head{flex-direction:column}.submission-actions{grid-template-columns:1fr}.teacher-panel{padding:16px}}
 .app-shell.login-mode .sidebar{display:none}
 .app-shell.login-mode .workspace{margin-left:0}
 .login-page{display:grid;min-height:calc(100vh - 76px);place-items:center}
@@ -263,6 +290,7 @@ h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
       <button class="nav-button" type="button" data-view="assignments"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6m-6 4h6m-6 4h4"/><path d="M9 2h6v4H9z"/></svg></span><span>Мои задания</span></button>
       <button class="nav-button" type="button" data-view="statistics"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11h4v9M10 20V5h4v15m2 0V9h4v11"/><path d="m4 7 5-4 4 3 6-4"/></svg></span><span>Статистика</span></button>
       <button class="nav-button" type="button" data-view="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg></span><span>Настройки</span></button>
+      <button class="nav-button" type="button" data-view="teacher"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-9l8-4 8 4v9M8 20v-5h8v5M9 10h6"/></svg></span><span>Преподаватель</span></button>
     </nav>
     <div class="sidebar-note"><strong>Подготовка к ОГЭ</strong>Решайте задания в удобном темпе</div>
   </aside>
@@ -321,6 +349,24 @@ h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
       </div>
     </section>
 
+    <section class="page" id="page-teacher" hidden>
+      <header class="view-header"><p class="eyebrow">Преподавательская</p><h1>Управление занятиями</h1><p>Создавайте материал, тесты и проверяйте работы учеников.</p></header>
+      <section class="surface teacher-login" id="teacher-login"><form id="teacher-login-form"><div class="teacher-field"><label>PIN преподавателя</label><input id="teacher-pin" type="password" maxlength="20" required placeholder="Введите PIN"></div><button class="primary-button" type="submit">Войти как преподаватель</button><p class="login-message" id="teacher-login-message"></p></form></section>
+      <div id="teacher-content" hidden>
+        <div class="teacher-grid">
+          <section class="surface teacher-panel"><h2>Новое занятие</h2>
+            <div class="teacher-field"><label>Дата занятия</label><input type="date" id="lesson-date"></div>
+            <div class="teacher-field"><label>Название занятия</label><input id="lesson-title" maxlength="100" placeholder="Например, Линейные уравнения"></div>
+            <div class="teacher-field"><label>Материал к занятию</label><div class="editor-tools"><button type="button" data-editor="bold"><b>Ж</b></button><button type="button" data-editor="insertOrderedList">Список 1</button><button type="button" data-editor="insertUnorderedList">Список</button><button type="button" data-editor="table">Таблица</button><button type="button" data-editor="image">Фото</button></div><div class="material-editor" id="lesson-material-editor" contenteditable="true"><p>Введите объяснение темы…</p></div><input type="file" id="lesson-photo" accept="image/*" hidden></div>
+            <div class="teacher-field"><label>Вопросы теста</label><div class="question-editor" id="question-editor"></div><button class="danger-button" type="button" id="add-question">Добавить вопрос</button></div>
+            <label class="publish-row"><input type="checkbox" id="lesson-published" checked> Опубликовать для учеников</label>
+            <button class="primary-button" type="button" id="save-lesson">Сохранить занятие</button><p class="message" id="teacher-save-message"></p>
+          </section>
+          <section class="surface teacher-panel"><h2>Проверка работ</h2><div class="submission-list" id="submission-list"><div class="empty-state">Войдите и обновите список работ.</div></div></section>
+        </div>
+      </div>
+    </section>
+
     <section class="page quiz-wrap" id="page-quiz" hidden>
       <button class="back-button" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>К заданиям</button>
       <header class="quiz-heading"><p class="eyebrow">Тренировочный вариант</p><h1 id="quiz-title"></h1><p class="quiz-meta" id="quiz-meta"></p><div class="quiz-progress"><span id="quiz-progress-label"></span><div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div></div></header>
@@ -331,7 +377,7 @@ h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
 </div>
 <script>
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbyQmka6T9XSLXnmJOoIjgaku6TMKasaE3F7nBtaPDsWqOePKJ8lIbTiSuPjvZdzX-MFvA/exec";
-const quizzes = [
+let quizzes = [
   {
     id:"lesson-2026-11-09",date:"09.11.2026",title:"Числа, уравнения и геометрия",
     material:["Сначала выполняйте действия по порядку.","В линейном уравнении переносите известные члены и делите на коэффициент при x.","Для процента: число умножьте на процент и разделите на 100."],
@@ -551,8 +597,14 @@ function openQuiz(quiz){
   materialTitle.textContent="Материал к занятию";
   const materialIntro=document.createElement("p");
   materialIntro.textContent="Повторите правила перед началом теста:";
-  const materialList=document.createElement("ul");
-  quiz.material.forEach(item=>{const li=document.createElement("li");li.textContent=item;materialList.append(li);});
+  const materialList=document.createElement("div");
+  if(Array.isArray(quiz.material)){
+    const list=document.createElement("ul");
+    quiz.material.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.append(li);});
+    materialList.append(list);
+  }else{
+    materialList.innerHTML=String(quiz.material||"");
+  }
   const startRow=document.createElement("div");startRow.className="start-row";
   const startButton=document.createElement("button");startButton.type="button";startButton.className="primary-button";startButton.textContent="Начать тест";
   startButton.addEventListener("click",()=>{material.hidden=true;form.hidden=false;form.querySelector("input[name=name]")?.focus();});
@@ -567,6 +619,7 @@ document.getElementById("navigation").addEventListener("click",event=>{
   const button=event.target.closest("[data-view]");
   if(!button)return;
   switchView(button.dataset.view);
+  if(button.dataset.view==="teacher")openTeacherMode();
 });
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
   currentFilter=button.dataset.filter;
@@ -667,6 +720,109 @@ form.addEventListener("submit",async event=>{
     submit.disabled=false;
   }
 });
+let teacherPin=sessionStorage.getItem("oge-math-teacher-pin")||"";
+function addQuestionRow(question){
+  const row=document.createElement("div");row.className="question-row";
+  row.innerHTML='<button class="question-remove" type="button" title="Удалить вопрос">×</button><div class="wide"><textarea class="question-text" placeholder="Условие вопроса"></textarea></div><input class="question-answer" placeholder="Правильный ответ"><input class="question-topic" placeholder="Тема"><textarea class="question-explanation wide" placeholder="Разбор решения"></textarea>';
+  row.querySelector(".question-text").value=question?.text||"";
+  row.querySelector(".question-answer").value=question?.answer||"";
+  row.querySelector(".question-topic").value=question?.topic||"";
+  row.querySelector(".question-explanation").value=question?.explanation||"";
+  row.querySelector(".question-remove").addEventListener("click",()=>row.remove());
+  document.getElementById("question-editor").append(row);
+}
+function collectQuestionRows(){
+  return [...document.querySelectorAll(".question-row")].map(row=>({
+    text:row.querySelector(".question-text").value.trim(),
+    answer:row.querySelector(".question-answer").value.trim(),
+    topic:row.querySelector(".question-topic").value.trim()||"Без темы",
+    explanation:row.querySelector(".question-explanation").value.trim()
+  })).filter(question=>question.text&&question.answer);
+}
+async function loadTeacherSubmissions(){
+  if(!teacherPin)return;
+  const list=document.getElementById("submission-list");
+  list.textContent="Загружаем работы…";
+  try{
+    const response=await fetch(URL_SCRIPT+"?action=submissions&pin="+encodeURIComponent(teacherPin));
+    const data=await response.json();
+    if(!data.ok)throw new Error(data.error||"wrong-pin");
+    document.getElementById("teacher-login").hidden=true;
+    document.getElementById("teacher-content").hidden=false;
+    list.replaceChildren();
+    if(!data.submissions.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="Новых ученических работ пока нет.";list.append(empty);return;}
+    data.submissions.forEach(submission=>{
+      const row=document.createElement("article");row.className="submission-row";
+      const answers=Array.isArray(submission.answers)?submission.answers.map(answer=>answer.question+". "+(answer.answer||"—")+" → "+(answer.correctAnswer||"")).join("<br>"):"";
+      row.innerHTML='<div class="submission-head"><div><strong></strong><div></div></div><span></span></div><div></div><div class="submission-actions"><select><option>Новая</option><option>На проверке</option><option>Проверено</option><option>Требует исправления</option></select><input maxlength="300" placeholder="Комментарий ученице"><button class="primary-button" type="button">Сохранить</button></div>';
+      row.querySelector(".submission-head strong").textContent=submission.name||submission.studentCode;
+      row.querySelector(".submission-head div div").textContent=submission.title+" · код "+submission.studentCode;
+      row.querySelector(".submission-head span").textContent=(submission.score||0)+" / "+(submission.total||0);
+      row.querySelector(".submission-row > div:nth-child(2)").innerHTML=answers;
+      const status=row.querySelector("select");status.value=submission.status||"Новая";
+      row.querySelector("input").value=submission.comment||"";
+      row.querySelector("button").addEventListener("click",async()=>{
+        const button=row.querySelector("button");button.disabled=true;
+        try{
+          const response=await fetch(URL_SCRIPT,{method:"POST",body:JSON.stringify({action:"saveReview",pin:teacherPin,submissionId:submission.id,status:status.value,comment:row.querySelector("input").value,score:submission.score})});
+          const result=await response.json();if(!result.ok)throw new Error();
+          button.textContent="Сохранено";
+        }catch(error){button.disabled=false;button.textContent="Повторить";}
+      });
+      list.append(row);
+    });
+  }catch(error){list.textContent="Не удалось загрузить работы. Проверьте PIN и развертывание Apps Script.";}
+}
+async function loadPublishedLessons(){
+  try{
+    const response=await fetch(URL_SCRIPT+"?action=lessons");
+    const data=await response.json();
+    if(!data.ok||!Array.isArray(data.lessons))return;
+    const custom=data.lessons.map(lesson=>({id:lesson.id,date:lesson.date,title:lesson.title,material:lesson.material,questions:(lesson.questions||[]).map(question=>({text:question.text||"",answer:question.answer||"",topic:question.topic||"Без темы",explanation:question.explanation||""}))}));
+    const builtInIds=new Set(quizzes.map(quiz=>quiz.id));
+    quizzes=[...quizzes,...custom.filter(lesson=>!builtInIds.has(lesson.id))];
+    refreshDashboard();
+  }catch(error){}
+}
+function openTeacherMode(){
+  if(!teacherPin){document.getElementById("teacher-login").hidden=false;document.getElementById("teacher-content").hidden=true;return;}
+  document.getElementById("teacher-login").hidden=true;document.getElementById("teacher-content").hidden=false;loadTeacherSubmissions();
+}
+document.getElementById("teacher-login-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const pin=document.getElementById("teacher-pin").value.trim();
+  if(!pin)return;
+  teacherPin=pin;sessionStorage.setItem("oge-math-teacher-pin",pin);
+  document.getElementById("teacher-login-message").textContent="Проверяем доступ…";
+  openTeacherMode();
+  loadTeacherSubmissions();
+});
+document.querySelectorAll("[data-editor]").forEach(button=>button.addEventListener("click",()=>{
+  const editor=document.getElementById("lesson-material-editor");editor.focus();
+  const action=button.dataset.editor;
+  if(action==="image")document.getElementById("lesson-photo").click();
+  else if(action==="table")document.execCommand("insertHTML",false,'<table border="1" cellpadding="8"><tr><th>Столбец 1</th><th>Столбец 2</th></tr><tr><td>Значение</td><td>Значение</td></tr></table>');
+  else document.execCommand(action,false,null);
+}));
+document.getElementById("lesson-photo").addEventListener("change",event=>{
+  const file=event.target.files[0];if(!file)return;
+  if(file.size>700000){window.alert("Выберите фото размером не более 700 КБ.");return;}
+  const reader=new FileReader();reader.onload=()=>document.execCommand("insertHTML",false,'<img src="'+reader.result+'" style="max-width:100%;height:auto">');reader.readAsDataURL(file);
+});
+document.getElementById("add-question").addEventListener("click",()=>addQuestionRow());
+document.getElementById("save-lesson").addEventListener("click",async()=>{
+  if(!teacherPin){openTeacherMode();return;}
+  const questions=collectQuestionRows();
+  const lesson={id:"",date:document.getElementById("lesson-date").value,title:document.getElementById("lesson-title").value.trim(),material:document.getElementById("lesson-material-editor").innerHTML,questions,published:document.getElementById("lesson-published").checked};
+  if(!lesson.title||!lesson.date||!questions.length){document.getElementById("teacher-save-message").textContent="Заполните дату, название и хотя бы один вопрос.";return;}
+  const button=document.getElementById("save-lesson");button.disabled=true;
+  try{
+    const response=await fetch(URL_SCRIPT,{method:"POST",body:JSON.stringify({action:"saveLesson",pin:teacherPin,lesson})});
+    const data=await response.json();if(!data.ok)throw new Error(data.error||"");
+    document.getElementById("teacher-save-message").textContent="Занятие сохранено и выпущено ученикам.";
+    await loadPublishedLessons();
+  }catch(error){document.getElementById("teacher-save-message").textContent="Не удалось сохранить. Проверьте PIN и разрешения Apps Script.";}finally{button.disabled=false;}
+});
 document.getElementById("save-student-code").addEventListener("click",async()=>{
   const input=document.getElementById("student-code");
   const code=normalizeStudentCode(input.value);
@@ -708,6 +864,8 @@ try{
   document.documentElement.dataset.theme=theme;
   document.getElementById("theme-select").value=theme;
 }catch{}
+addQuestionRow();
+loadPublishedLessons();
 refreshDashboard();
 const initialCode=getStudentCode();
 if(initialCode){
