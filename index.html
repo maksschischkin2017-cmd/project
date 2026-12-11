@@ -581,7 +581,9 @@ form.addEventListener("submit",async event=>{
     activeQuiz.questions.forEach((question,index)=>{answers["topic"+(index+1)]=question.topic;});
     try{localStorage.setItem("oge-math-student-code",answers.studentCode);}catch{}
     const response=await fetch(URL_SCRIPT,{method:"POST",body:JSON.stringify(answers)});
-    const serverResult=await response.json();
+    const responseText=await response.text();
+    let serverResult;
+    try{serverResult=JSON.parse(responseText);}catch(error){throw new Error("Скрипт вернул неправильный ответ: "+response.status);}
     if(!serverResult.ok)throw new Error(serverResult.error||"Сервер не принял работу");
     const progress=readProgress();
     progress.attempts+=1;
