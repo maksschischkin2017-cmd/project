@@ -161,7 +161,11 @@ h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
 .editor-tools button{min-height:36px;padding:0 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:12px;font-weight:800}
 .question-editor{display:grid;gap:10px}
 .question-row{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface-soft)}
-.question-row textarea,.question-row input,.question-row select{width:100%;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}
+.question-row textarea,.question-row input,.question-row select,.rich-editor{width:100%;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}
+.rich-editor{min-height:70px;padding:9px 10px;overflow:auto}
+.rich-editor img{max-width:min(100%,560px);height:auto}
+.rich-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.rich-toolbar button{min-height:32px;padding:0 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:12px;font-weight:800}
 .question-row input,.question-row select{height:42px;padding:0 10px}
 .question-row textarea{min-height:70px;padding:9px 10px;resize:vertical}
 .question-row .wide{grid-column:1/-1}
@@ -585,7 +589,8 @@ function openQuiz(quiz){
     label.className="field-label";
     const number=document.createElement("span");
     number.className="question-number";number.textContent=String(index+1);
-    label.append(number,document.createTextNode(question.text));
+    label.append(number);
+    const questionText=document.createElement("span");questionText.className="question-text-content";questionText.innerHTML=question.text||"";label.append(questionText);
     const input=document.createElement("input");
     input.name="q"+(index+1);input.required=true;input.inputMode="decimal";input.autocomplete="off";input.placeholder="Введите ответ";
     label.append(input);questionList.append(label);
@@ -709,7 +714,7 @@ form.addEventListener("submit",async event=>{
       const summary=document.createElement("summary");
       summary.textContent="Как решается";
       const text=document.createElement("p");
-      text.textContent=question.explanation;
+      text.innerHTML=question.explanation||"";
       explanation.append(summary,text);label.append(explanation);
     });
     message.className="message success";
@@ -721,22 +726,51 @@ form.addEventListener("submit",async event=>{
   }
 });
 let teacherPin=sessionStorage.getItem("oge-math-teacher-pin")||"";
+function insertDynamicTable(editor){
+  const rows=Number(window.prompt("Количество строк в таблице", "3"));
+  const columns=Number(window.prompt("Количество столбцов в таблице", "3"));
+  if(!Number.isInteger(rows)||!Number.isInteger(columns)||rows<1||columns<1||rows>20||columns>10){window.alert("Укажите от 1 до 20 строк и от 1 до 10 столбцов.");return;}
+  let html='<table border="1" cellpadding="8" style="border-collapse:collapse;width:100%"><tbody>';
+  for(let row=0;row<rows;row++){html+='<tr>';for(let column=0;column<columns;column++){html+=(row===0?'<th style="background:#f3efff;min-width:80px">Заголовок':'<td style="min-width:80px">')+(row===0?'':'Ячейка')+(row===0?'':'')+(row===0?'</th>':'</td>');}html+='</tr>';}
+  html+='</tbody></table><p><br></p>';editor.focus();document.execCommand("insertHTML",false,html);
+}
 function addQuestionRow(question){
   const row=document.createElement("div");row.className="question-row";
-  row.innerHTML='<button class="question-remove" type="button" title="Удалить вопрос">×</button><div class="wide"><textarea class="question-text" placeholder="Условие вопроса"></textarea></div><input class="question-answer" placeholder="Правильный ответ"><input class="question-topic" placeholder="Тема"><textarea class="question-explanation wide" placeholder="Разбор решения"></textarea>';
-  row.querySelector(".question-text").value=question?.text||"";
+  row.innerHTML='<button class="question-remove" type="button" title="Удалить вопрос">×</button><div class="wide"><label>Условие вопроса</label><div class="rich-toolbar"><button type="button" data-action="bold"><b>Ж</b></button><button type="button" data-action="table">Таблица</button><button type="button" data-action="image">Фото</button></div><div class="rich-editor question-text" contenteditable="true"></div></div><input class="question-answer" placeholder="Правильный ответ"><select class="question-topic"><option>Числа и вычисления</option><option>Уравнения</option><option>Проценты</option><option>Геометрия</option><option>Функции</option><option>Алгебраические выражения</option><option>Вероятность и статистика</option><option>Другое</option></select><div class="wide"><label>Разбор решения</label><div class="rich-toolbar"><button type="button" data-action="bold"><b>Ж</b></button><button type="button" data-action="table">Таблица</button><button type="button" data-action="image">Фото</button></div><div class="rich-editor question-explanation" contenteditable="true"></div></div><input type="file" class="question-image" accept="image/*" hidden>';
+  row.querySelector(".question-text").innerHTML=question?.text||"";
   row.querySelector(".question-answer").value=question?.answer||"";
-  row.querySelector(".question-topic").value=question?.topic||"";
-  row.querySelector(".question-explanation").value=question?.explanation||"";
+  const topic=row.querySelector(".question-topic");
+  if(question?.topic&&!Array.from(topic.options).some(option=>option.value===question.topic)){topic.add(new Option(question.topic,question.topic));}
+  topic.value=question?.topic||"Числа и вычисления";
+  row.querySelector(".question-explanation").innerHTML=question?.explanation||"";
   row.querySelector(".question-remove").addEventListener("click",()=>row.remove());
+  const imageInput=row.querySelector(".question-image");
+  row.querySelectorAll(".rich-toolbar button").forEach(button=>button.addEventListener("click",()=>{
+    const editor=button.closest(".wide").querySelector(".rich-editor");
+    editor.focus();
+    const action=button.dataset.action;
+    if(action==="bold")document.execCommand("bold",false,null);
+    if(action==="table")insertDynamicTable(editor);
+    if(action=== "image"){
+      imageInput.dataset.target=editor.classList.contains("question-text")?"question":"explanation";
+      imageInput.click();
+    }
+  }));
+  imageInput.addEventListener("change",event=>{
+    const file=event.target.files[0];if(!file)return;
+    if(file.size>700000){window.alert("Выберите фото размером не более 700 КБ.");return;}
+    const editor=imageInput.dataset.target==="explanation"?row.querySelector(".question-explanation"):row.querySelector(".question-text");
+    const reader=new FileReader();reader.onload=()=>{editor.focus();document.execCommand("insertHTML",false,'<img src="'+reader.result+'" style="max-width:100%;height:auto">');};reader.readAsDataURL(file);
+    event.target.value="";
+  });
   document.getElementById("question-editor").append(row);
 }
 function collectQuestionRows(){
   return [...document.querySelectorAll(".question-row")].map(row=>({
-    text:row.querySelector(".question-text").value.trim(),
+    text:row.querySelector(".question-text").innerHTML.trim(),
     answer:row.querySelector(".question-answer").value.trim(),
     topic:row.querySelector(".question-topic").value.trim()||"Без темы",
-    explanation:row.querySelector(".question-explanation").value.trim()
+    explanation:row.querySelector(".question-explanation").innerHTML.trim()
   })).filter(question=>question.text&&question.answer);
 }
 async function loadTeacherSubmissions(){
@@ -771,7 +805,13 @@ async function loadTeacherSubmissions(){
       });
       list.append(row);
     });
-  }catch(error){list.textContent="Не удалось загрузить работы. Проверьте PIN и развертывание Apps Script.";}
+  }catch(error){
+    const wrongPin=error.message==="wrong-pin";
+    document.getElementById("teacher-login").hidden=false;
+    document.getElementById("teacher-content").hidden=true;
+    document.getElementById("teacher-login-message").textContent=wrongPin?"Неверный PIN преподавателя.":"Не удалось загрузить работы. Проверьте развёртывание Apps Script.";
+    list.textContent="";
+  }
 }
 async function loadPublishedLessons(){
   try{
@@ -801,7 +841,7 @@ document.querySelectorAll("[data-editor]").forEach(button=>button.addEventListen
   const editor=document.getElementById("lesson-material-editor");editor.focus();
   const action=button.dataset.editor;
   if(action==="image")document.getElementById("lesson-photo").click();
-  else if(action==="table")document.execCommand("insertHTML",false,'<table border="1" cellpadding="8"><tr><th>Столбец 1</th><th>Столбец 2</th></tr><tr><td>Значение</td><td>Значение</td></tr></table>');
+  else if(action==="table")insertDynamicTable(editor);
   else document.execCommand(action,false,null);
 }));
 document.getElementById("lesson-photo").addEventListener("change",event=>{
@@ -821,7 +861,10 @@ document.getElementById("save-lesson").addEventListener("click",async()=>{
     const data=await response.json();if(!data.ok)throw new Error(data.error||"");
     document.getElementById("teacher-save-message").textContent="Занятие сохранено и выпущено ученикам.";
     await loadPublishedLessons();
-  }catch(error){document.getElementById("teacher-save-message").textContent="Не удалось сохранить. Проверьте PIN и разрешения Apps Script.";}finally{button.disabled=false;}
+  }catch(error){
+    const text=error.message==="wrong-pin"?"Неверный PIN преподавателя.":error.message==="lesson-required"?"Заполните название занятия и хотя бы один вопрос.":error.message==="sheet-save-failed"?"Не удалось записать занятие в Google Таблицу. Проверьте доступ Sheets.":"Не удалось сохранить. Проверьте новую версию развёртывания Apps Script.";
+    document.getElementById("teacher-save-message").textContent=text;
+  }finally{button.disabled=false;}
 });
 document.getElementById("save-student-code").addEventListener("click",async()=>{
   const input=document.getElementById("student-code");
