@@ -598,7 +598,7 @@ function openQuiz(quiz){
   const questionList=document.getElementById("questions");
   questionList.replaceChildren();
   quiz.questions.forEach((question,index)=>{
-    const label=document.createElement("label");
+    const label=document.createElement("div");
     label.className="field-label";
     label.dataset.questionIndex=String(index);
     const number=document.createElement("span");
